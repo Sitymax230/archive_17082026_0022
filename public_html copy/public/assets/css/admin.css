@@ -1,0 +1,179 @@
+/* ============================================================
+   admin.css – стили для админ-панелей (в стиле admin.tsx)
+   ============================================================ */
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: var(--mist, #f8f9fa);
+}
+.admin-sidebar {
+    width: 240px;
+    background: var(--ink, #0c0e12);
+    color: #ddd;
+    padding: 1.5rem 0;
+    flex-shrink: 0;
+}
+.admin-sidebar .logo {
+    text-align: center;
+    padding: 0 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.admin-sidebar .logo img { max-width: 120px; }
+.admin-sidebar ul {
+    list-style: none;
+    padding: 0.5rem 0;
+    margin: 0;
+}
+.admin-sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.5rem;
+    color: rgba(255,255,255,0.6);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+}
+.admin-sidebar ul li a:hover,
+.admin-sidebar ul li a.active {
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    border-left-color: var(--brand, #E63946);
+}
+.admin-sidebar ul li a .icon { margin-right: 0.4rem; }
+.admin-sidebar .logout {
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem 1.5rem 0;
+}
+.admin-sidebar .logout a {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+}
+.admin-sidebar .logout a:hover { color: #fff; }
+
+.admin-content {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    overflow-x: auto;
+}
+.admin-content h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+}
+
+/* Статистические карточки */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+.stat-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--line, #e9ecef);
+    padding: 1.2rem;
+}
+.stat-card .stat-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--steel, #6c757d);
+}
+
+/* Таблицы */
+.table-wrap {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    padding: 0.5rem;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.admin-table th {
+    background: var(--mist, #f8f9fa);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--steel);
+    border-bottom: 2px solid var(--line);
+}
+.admin-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+}
+.admin-table tr:hover { background: var(--mist); }
+
+/* Формы админки */
+.admin-form {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    max-width: 700px;
+}
+.admin-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+@media (max-width: 600px) { .admin-form .form-row { grid-template-columns: 1fr; } }
+
+/* Уведомления */
+.alert {
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+}
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Адаптив для сайдбара */
+@media (max-width: 768px) {
+    .admin-wrapper { flex-direction: column; }
+    .admin-sidebar {
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+    .admin-sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.2rem;
+    }
+    .admin-sidebar ul li a {
+        padding: 0.4rem 0.8rem;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        font-size: 0.8rem;
+    }
+    .admin-sidebar ul li a:hover,
+    .admin-sidebar ul li a.active {
+        border-bottom-color: var(--brand);
+        background: transparent;
+    }
+    .admin-sidebar .logout { display: none; }
+    .admin-content { padding: 1rem; }
+}
